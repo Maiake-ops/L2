@@ -1,31 +1,95 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="L2: an independent, lightweight Linux distribution. Build documentation, L2PM recipes, downloads and development.">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#090909"><title>Linux, without the weight — L2 Linux</title>
+<title>L2 Linux – Less memory. More Linux.</title><meta name="description" content="L2 is a source-built Linux distribution whose low-RAM image boots to a shell in 9 MiB of RAM. rcl2 init, musl, BusyBox, dash and the l2pm package manager."><link rel="canonical" href="https://l2linux.duckdns.org/">
+<meta property="og:type" content="website"><meta property="og:title" content="L2 Linux – Less memory. More Linux."><meta property="og:description" content="L2 is a source-built Linux distribution whose low-RAM image boots to a shell in 9 MiB of RAM. rcl2 init, musl, BusyBox, dash and the l2pm package manager."><meta property="og:url" content="https://l2linux.duckdns.org/"><meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#06070a">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preload" href="assets/inter-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('l2-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(_){}</script>
 <link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="L2 Linux home"><img class="brand-logo" src="assets/logo.png" alt="" width="36" height="36"><span>L2<span class="brand-sub"> / Linux</span></span></a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Overview</a><a href="docs.html">Documentation</a><a href="packages.html">Packages</a><a href="downloads.html">Downloads</a><a href="https://github.com/Maiake-ops/L2">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
-<main id="main" class="container">
-<div class="meta-line"><span>INDEPENDENT LINUX DISTRIBUTION</span><a href="development.html"><span class="status-dot" aria-hidden="true"></span> In development ↗</a></div>
-<section class="hero"><div class="hero-copy"><p class="eyebrow">SMALL SYSTEM. FULL CONTROL.</p><h1>Linux,<br>without the weight<span class="period">.</span></h1><p class="lede">L2 is a small x86_64 Linux distribution. Its low-RAM image boots to a serial shell in QEMU with 10 MiB of guest RAM.</p><div class="actions"><a class="button primary" href="docs.html">Explore L2 <span aria-hidden="true">→</span></a><a class="button" href="https://github.com/Maiake-ops/L2">View Source <span aria-hidden="true">↗</span></a></div><p class="hero-note">x86_64 <span>/</span> musl <span>/</span> rcl2 <span>/</span> source-built</p></div><figure class="identity"><div class="figure-label"><span>01 / IDENTITY</span><span>L2 / LINUX</span></div><img class="hero-logo-image" src="assets/logo.png" alt="L2 logo" width="512" height="512" fetchpriority="high"><figcaption>From the terminal. For the system.</figcaption><div class="figure-label bottom"><a href="assets/ascii-art.txt">l2fetch artwork ↗</a><span>NO EXTRA LAYERS</span></div></figure></section>
-<div class="system-strip"><span><b>INIT</b> rcl2</span><span><b>LIBC</b> musl</span><span><b>SHELL</b> dash</span><span><b>TOOLS</b> BusyBox</span><span><b>PACKAGES</b> L2PM</span></div>
-<section class="intro split"><div><p class="eyebrow">01 / THE SYSTEM</p><h2>A smaller starting point.</h2><p>L2 brings the kernel, init system and essential tools together in a system you can inspect from source to boot.</p><p>No hidden build steps. No mandatory desktop. Start with the console system and choose what belongs on your machine.</p><a class="text-link" href="docs.html#system">Read the system overview →</a></div><div class="terminal"><div class="terminal-bar"><span>~/L2 — sh</span><span>repository inspection</span></div><pre><span class="dim">$</span> grep '_version=' sources.lock
-kernel_version=7.3.3
-musl_version=1.2.5
-dash_version=0.5.12
-limine_version=9.6.7
-busybox_version=1.36.1
-libnl_version=3.11.0
-wpa_version=2.11
-openssl_version=3.5.4
-e2fsprogs_version=1.47.4
-dosfstools_version=4.2
-firmware_version=20261019
+<body><canvas class="sky" id="sky" aria-hidden="true"></canvas><a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap bar-in"><a class="mark" href="index.html" aria-label="L2 Linux, home">L2</a><nav aria-label="Main"><a href="docs.html">Docs</a><a href="packages.html">Packages</a><a href="downloads.html">Download</a><a href="https://github.com/Maiake-ops/L2">Source</a><button class="theme" type="button" aria-label="Switch colour theme" hidden></button></nav></div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="hero-title">
+<h1 id="hero-title"><span class="l1">Less memory.</span> <span class="l2">More Linux.</span></h1>
+<div class="hero-foot"><div><p class="lede">A Linux distribution engineered to boot in just 9&nbsp;MiB of&nbsp;RAM.</p><p class="hero-sub">Demonstrated BIOS floor on the pinned low-RAM image (fails at 8&nbsp;MiB; 40&nbsp;KiB PID&nbsp;1).</p></div>
+<div class="actions"><a class="btn solid" href="downloads.html">Download L2</a><a class="btn" href="https://github.com/Maiake-ops/L2">View source</a></div></div>
+</section>
+<figure class="boot wrap" aria-labelledby="boot-cap">
+<pre class="tty" tabindex="0" aria-label="Serial console transcript"><code><span class="ln">rcl2 1.0 (pid1: c core + rust core, zero deps): booted</span>
+<span class="ln">rcl2: live scratch caps: /tmp 2048 KiB, /run 1024 KiB</span>
+<span class="ln">rcl2: config 2 service(s) parsed</span>
+<span class="ln">rcl2: start net pid 29</span>
+<span class="ln">/bin/l2net: 263: cannot create /proc/sys/vm/stat_refresh: Directory nonexistent</span>
+<span class="ln">rcl2: net finished (exit 0)</span>
+<span class="ln">rcl2: start ttyS0 pid 38</span>
+<span class="ln">rcl2: resident 40 KiB (budget 150)</span>
+<span class="ln">rcl2: boot complete: 2 service(s), signals armed</span>
+<span class="ln"> </span>
+<span class="ln">L2 live system ready</span>
+<span class="ln">Commands: l2fetch, l2net, l2wifi, l2install, poweroff. RAM-only session: changes are lost at shutdown.</span>
+<span class="ln"><span class="ps">L2#</span> <b>uname -sr</b></span>
+<span class="ln">Linux 7.3.3-l2-lowram</span>
+<span class="ln"><span class="ps">L2#</span> <b>head -n 2 /proc/meminfo</b></span>
+<span class="ln">MemTotal:           4416 kB</span>
+<span class="ln">MemFree:             752 kB</span>
+<span class="ln"><span class="ps">L2#</span> <b>poweroff</b></span>
+<span class="ln">[    7.372121] reboot: Power down</span></code></pre>
+<figcaption id="boot-cap">Unedited serial output from the published low-RAM ISO, booted in QEMU with 9&nbsp;MiB of guest RAM and BIOS firmware. <a href="assets/boot-9mib.log">Raw log</a></figcaption>
+</figure>
 
-<span class="dim">$</span> ./l2fetch --version
-l2fetch 0.1.0</pre><div class="terminal-note">Actual repository values. No simulated benchmarks.</div></div></section>
-<section class="section"><div class="section-heading"><div><p class="eyebrow">02 / THE COMPONENTS</p><h2>Only what earns its place.</h2></div><a class="text-link" href="docs.html">Technical documentation ↗</a></div><div class="features"><a class="feature" href="docs.html#budgets"><span class="index">01</span><div><h3>Minimal memory footprint <span aria-hidden="true">↗</span></h3><p>A small console system, with explicit size gates and tools to measure memory on your hardware.</p></div></a><a class="feature" href="docs.html#system"><span class="index">02</span><div><h3>rcl2 init system <span aria-hidden="true">↗</span></h3><p>A freestanding C and Rust supervisor. PID 1, service startup, process reaping and shutdown.</p></div></a><a class="feature" href="docs.html#packages"><span class="index">03</span><div><h3>L2PM package management <span aria-hidden="true">↗</span></h3><p>Content-addressed storage, deterministic archives and profiles. Build recipes you can read.</p></div></a><a class="feature" href="docs.html#system"><span class="index">04</span><div><h3>Lightweight userspace <span aria-hidden="true">↗</span></h3><p>musl, BusyBox and dash. A static core toolset with a dedicated POSIX shell.</p></div></a><a class="feature" href="docs.html#kernel"><span class="index">05</span><div><h3>Your kernel configuration <span aria-hidden="true">↗</span></h3><p>A minimal Linux configuration with explicit hardware support. Adjust the fragment to fit your machine.</p></div></a><a class="feature" href="docs.html#build"><span class="index">06</span><div><h3>Build from source <span aria-hidden="true">↗</span></h3><p>Pinned sources, hashes and a single build entry point. Inspect each component and rebuild it yourself.</p></div></a></div></section>
-<section class="section split status-section"><div><p class="eyebrow">03 / PROJECT STATUS</p><h2>Built in the open.<br>Still in development.</h2><p>Core components and build tooling are available in the repository. Hardware support and release readiness depend on testing the exact build.</p><a class="text-link" href="development.html">Follow development →</a></div><div class="status-list"><div><span>Source build pipeline</span><span class="tag">IN SOURCE</span></div><div><span>rcl2 + L2PM</span><span class="tag">IN SOURCE</span></div><div><span>BIOS / UEFI build support</span><span class="tag">IN SOURCE</span></div><div><span>Published releases</span><span class="tag">NONE LISTED</span></div><p>The tested low-RAM ISO is 5.69 MiB. It reached the L2 shell with 10 MiB of guest RAM under QEMU BIOS. <a href="docs.html#budgets">Read the limits ↗</a></p></div></section>
-<section class="get-started"><div><p class="eyebrow">04 / GET L2</p><h2>Start with the source.</h2><p>No published release assets are currently listed. Build your own image with the project’s documented toolchain.</p></div><a class="button primary" href="downloads.html">Build &amp; downloads <span aria-hidden="true">→</span></a></section></main>
-<footer class="container"><div class="footer-top"><div><a class="footer-brand" href="index.html">L2 / Linux</a><p>Independent. Source-built. Under your control.</p></div><nav aria-label="Footer navigation"><a href="docs.html">Documentation</a><a href="development.html">Development</a><a href="development.html#contributing">Contribute</a><a href="development.html#license">License &amp; credits</a><a href="https://github.com/Maiake-ops/L2">GitHub ↗</a></nav></div><div class="footer-bottom"><span>Made by Maiake-ops and contributors.</span><span>Source snapshot <a href="https://github.com/Maiake-ops/L2/tree/1910fe1e729dd91467389f30c47dbcb9b56b3c59">1910fe1</a> · No tracking.</span></div></footer>
+<section class="sec wrap" id="numbers" aria-labelledby="numbers-title">
+<div class="sec-head"><h2 id="numbers-title">Measured, not estimated.</h2><p>Each figure comes from the boot above or from the project’s recorded test runs.</p></div>
+<dl class="figures">
+<div><dt>Guest RAM to a working shell</dt><dd>9<small>MiB</small></dd></div>
+<div><dt>Size of the low-RAM ISO</dt><dd>5.69<small>MiB</small></dd></div>
+<div><dt>Resident memory of rcl2, PID&nbsp;1</dt><dd>40<small>KiB</small></dd></div>
+</dl>
+<figure class="memmap" aria-labelledby="memmap-cap">
+<div class="track" role="img" aria-label="9 MiB guest: 4,800 KiB reserved before the kernel can use it, 3,812 KiB used at idle, 604 KiB available.">
+<span class="seg res" style="--w:52.083%"></span><span class="seg used" style="--w:41.363%"></span><span class="seg free" style="--w:6.554%"></span></div>
+<ul class="legend"><li style="--w:52.083%"><b>4,800 KiB</b> reserved by firmware and the kernel image</li><li style="--w:41.363%"><b>3,812 KiB</b> in use at idle</li><li style="--w:6.554%"><b>604 KiB</b> free</li></ul>
+<figcaption id="memmap-cap">Where the 9&nbsp;MiB go, after a 40-second settle. At 8&nbsp;MiB the same image fails to boot. <a class="ext" href="https://github.com/Maiake-ops/L2/blob/380a3651e0ecac9a8fe785d654361c37698311e4/docs/armageddon/release-readiness.md">Test record</a></figcaption>
+</figure>
+</section>
+
+<section class="sec wrap" id="architecture" aria-labelledby="arch-title">
+<div class="sec-head"><h2 id="arch-title">Everything that runs, in boot order.</h2><p>Five layers, each built from pinned source. Nothing starts that the system does not need.</p><a class="ext" href="https://github.com/Maiake-ops/L2/blob/380a3651e0ecac9a8fe785d654361c37698311e4/sources.lock">Pinned versions</a></div>
+<ol class="layers"><li><h3>Limine</h3><span class="v">9.6.7</span><p>Bootloader. Loads the kernel from BIOS or UEFI firmware.</p></li><li><h3>Linux</h3><span class="v">7.3.3</span><p>Kernel built from tinyconfig and an L2 fragment. The low-RAM build leaves out networking, ext4, SMP and virtual terminals.</p></li><li><h3>rcl2</h3><span class="v">PID 1</span><p>Init and service supervisor, written in freestanding C and Rust.</p></li><li><h3>musl, BusyBox, dash</h3><span class="v">1.2.5, 1.36.1, 0.5.12</span><p>Static userland. Core utilities in one binary, and a POSIX shell at /bin/sh.</p></li><li><h3>l2pm</h3><span class="v">Packages</span><p>Builds recipes into reproducible archives and installs them into a content-addressed store.</p></li></ol>
+</section>
+
+<section class="sec wrap duo" aria-label="rcl2 and l2pm">
+<article id="rcl2"><h2>rcl2</h2><p class="intro">The init system. rcl2 reads one plain-text file, starts each service in order, restarts the ones marked respawn and powers off cleanly when asked.</p><p>It has no libc and no runtime dependencies. In the boot above it held 40&nbsp;KiB of memory.</p><div class="code"><pre><code>hostname L2
+klog 4
+ctrlaltdel poweroff
+service net   wait    /bin/dash /bin/l2net boot
+service tty1  respawn /sbin/rcl2 console /dev/tty1
+service ttyS0 respawn /bin/dash /etc/l2/serial-getty ttyS0</code></pre><button class="copy" type="button" hidden>Copy</button></div><p class="note"><a class="ext" href="https://github.com/Maiake-ops/L2/blob/380a3651e0ecac9a8fe785d654361c37698311e4/config/rcl2.conf">config/rcl2.conf</a>, comments removed.</p></article>
+<article id="l2pm"><h2>l2pm</h2><p class="intro">The package manager. l2pm turns short, readable recipes into archives, installs them into a content-addressed store and links them into place.</p><p>Archives are deterministic. <code>--check</code> builds a package twice and fails if the hashes differ.</p><div class="code"><pre><code>l2pm build recipes/l2pm.recipe --check
+l2pm install build/out/l2pm-0.1.0.l2p
+l2pm list
+l2pm verify
+l2pm gc</code></pre><button class="copy" type="button" hidden>Copy</button></div><p class="note"><a class="ext" href="https://github.com/Maiake-ops/L2/blob/380a3651e0ecac9a8fe785d654361c37698311e4/README.md#l2pm---package-manager">Full command reference</a></p></article>
+</section>
+
+<section class="sec wrap" id="install" aria-labelledby="install-title">
+<div class="sec-head"><h2 id="install-title">Run it in a minute.</h2><p>The low-RAM image runs in QEMU on any Linux host. For a physical machine, build the hardware image.</p></div>
+<ol class="steps">
+<li><h3>Download the ISO</h3><p>5.69&nbsp;MiB, from commit 380a365.</p><a class="btn solid" href="downloads.html">Download L2</a></li>
+<li><h3>Check the file</h3><div class="code"><pre><code>sha256sum l2-lowram.iso</code></pre><button class="copy" type="button" hidden>Copy</button></div><p class="hash">Expect <code>01c784a1ce6fca03d36d4090b6f4b20098680972833350c7c70958f351fd0c3d</code></p></li>
+<li><h3>Boot it</h3><div class="code"><pre><code>qemu-system-x86_64 -m 9M -accel kvm \
+  -cpu host -smp 2 -display none \
+  -serial stdio -monitor none -nic none \
+  -no-reboot -cdrom l2-lowram.iso</code></pre><button class="copy" type="button" hidden>Copy</button></div><p>Type <code>poweroff</code> to leave.</p></li>
+</ol>
+<nav class="docs-index" aria-label="Documentation">
+<a href="docs.html#start"><b>Getting started</b><span>Try L2 in a virtual machine.</span></a>
+<a href="docs.html#build"><b>Build from source</b><span>Toolchain, dependencies and build commands.</span></a>
+<a href="docs.html#system"><b>System architecture</b><span>What each component does.</span></a>
+<a href="docs.html#recipes"><b>Writing a recipe</b><span>Package your own software with l2pm.</span></a>
+<a href="docs.html#kernel"><b>Kernel configuration</b><span>Adjust the kernel for your hardware.</span></a>
+<a href="docs.html#install"><b>Boot and installation</b><span>BIOS, UEFI and installing to disk.</span></a>
+</nav>
+</section></main>
+<footer class="foot"><div class="wrap foot-in"><p><a class="mark" href="index.html">L2</a> Less memory. More Linux.</p><nav aria-label="Footer"><a href="docs.html">Documentation</a><a href="development.html">Development</a><a href="development.html#license">License and credits</a><a href="https://github.com/Maiake-ops/L2/issues">Issues</a></nav><p class="fine">Built from <a href="https://github.com/Maiake-ops/L2/tree/380a3651e0ecac9a8fe785d654361c37698311e4">380a365</a>. No cookies, no analytics.</p></div></footer>
 <div class="sr-only" id="announcement" role="status" aria-live="polite"></div></body></html>

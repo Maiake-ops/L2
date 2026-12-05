@@ -1,0 +1,19 @@
+rcl2 1.0 (pid1: c core + rust core, zero deps): booted
+rcl2: live scratch caps: /tmp 2048 KiB, /run 1024 KiB
+rcl2: config 2 service(s) parsed
+rcl2: start net pid 29
+/bin/l2net: 263: cannot create /proc/sys/vm/stat_refresh: Directory nonexistent
+rcl2: net finished (exit 0)
+rcl2: start ttyS0 pid 38
+rcl2: resident 40 KiB (budget 150)
+rcl2: boot complete: 2 service(s), signals armed
+
+L2 live system ready
+Commands: l2fetch, l2net, l2wifi, l2install, poweroff. RAM-only session: changes are lost at shutdown.
+L2# uname -sr
+Linux 7.3.3-l2-lowram
+L2# head -n 2 /proc/meminfo
+MemTotal:           4416 kB
+MemFree:             752 kB
+L2# poweroff
+[    7.372121] reboot: Power down
